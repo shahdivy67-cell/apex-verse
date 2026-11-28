@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { useApp } from '../context/AppContext';
 import { Trophy, Flame, Gauge, Camera, Users, Flag, Volume2, VolumeX } from 'lucide-react';
 
@@ -95,10 +96,12 @@ function createLabelSprite(text, color = '#ffffff') {
 
 function buildSupercar(colorHex, isArcade) {
   const group = new THREE.Group();
-  const bodyMat = new THREE.MeshStandardMaterial({
+  const bodyMat = new THREE.MeshPhysicalMaterial({
     color: new THREE.Color(colorHex),
-    metalness: 0.85,
-    roughness: 0.16
+    metalness: 0.75,
+    roughness: 0.14,
+    clearcoat: 1.0,
+    clearcoatRoughness: 0.06
   });
   const carbonMat = new THREE.MeshStandardMaterial({ color: 0x111827, metalness: 0.4, roughness: 0.45 });
   const glassMat = new THREE.MeshStandardMaterial({ color: 0x090d16, metalness: 0.95, roughness: 0.05 });
@@ -244,6 +247,8 @@ export default function RacingGame({ initialMode = 'arcade' }) {
     renderer.shadowMap.enabled = true;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.2;
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     container.innerHTML = '';
     container.appendChild(renderer.domElement);
 
@@ -832,7 +837,7 @@ export default function RacingGame({ initialMode = 'arcade' }) {
         <div className="absolute inset-0 z-30 flex items-center justify-center bg-black/75 p-4 backdrop-blur-md">
           <div className="w-full max-w-2xl rounded-2xl border border-white/15 bg-[#0d121d] p-6 shadow-2xl">
             <div className="mb-4 flex items-center justify-between">
-              <h3 className="font-display text-xl font-bold text-white">APEX GARAGE — ALL CARS FREE</h3>
+              <h3 className="font-display text-xl font-bold text-white">AlivGames GARAGE — ALL CARS FREE</h3>
               <button
                 onClick={() => setShowGarage(false)}
                 className="rounded-lg bg-white/10 px-3 py-1 text-xs font-semibold text-white hover:bg-white/20"

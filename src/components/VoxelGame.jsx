@@ -188,11 +188,21 @@ export default function VoxelGame() {
     container.innerHTML = '';
     container.appendChild(renderer.domElement);
 
-    scene.add(new THREE.AmbientLight(0xffffff, isNight ? 0.35 : 0.78));
+    scene.add(new THREE.AmbientLight(0xffffff, isNight ? 0.35 : 0.65));
+    scene.add(new THREE.HemisphereLight(isNight ? 0x1e293b : 0xbae6fd, 0x3f2e18, isNight ? 0.3 : 0.55));
     const sun = new THREE.DirectionalLight(isNight ? 0x60a5fa : 0xfffbeb, isNight ? 0.5 : 1.45);
     sun.position.set(28, 48, 22);
     sun.castShadow = true;
     scene.add(sun);
+
+    // Translucent water plane in valleys
+    const waterMesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(34, 34),
+      new THREE.MeshStandardMaterial({ color: 0x0284c7, transparent: true, opacity: 0.62, roughness: 0.12, metalness: 0.3 })
+    );
+    waterMesh.rotation.x = -Math.PI / 2;
+    waterMesh.position.y = -1.2;
+    scene.add(waterMesh);
 
     const boxGeo = new THREE.BoxGeometry(1, 1, 1);
     const materials = buildBlockMaterials();

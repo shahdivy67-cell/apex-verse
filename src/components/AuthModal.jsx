@@ -32,7 +32,7 @@ export default function AuthModal() {
             <Gamepad2 className="h-7 w-7" />
           </div>
           <div>
-            <h1 className="font-display text-2xl font-black tracking-wider text-white">APEX-VERSE</h1>
+            <h1 className="font-display text-2xl font-black tracking-wider text-white">AlivGames</h1>
             <p className="text-xs text-zinc-400">Racing • Voxel Sandbox • Streamify • Nexus</p>
           </div>
         </div>
@@ -105,7 +105,7 @@ export default function AuthModal() {
             className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 py-3 text-sm font-bold text-black shadow-lg shadow-emerald-500/20 transition hover:brightness-110 disabled:opacity-50"
           >
             <Sparkles className="h-4 w-4" />
-            {busy ? 'Connecting...' : mode === 'login' ? 'Enter APEX-VERSE' : 'Register & Play Free'}
+            {busy ? 'Connecting...' : mode === 'login' ? 'Enter AlivGames' : 'Register & Play Free'}
             <ArrowRight className="h-4 w-4" />
           </button>
         </form>

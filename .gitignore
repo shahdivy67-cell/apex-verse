@@ -4,3 +4,5 @@ dist
 .env.local
 server/data/db.json
 .vercel
+
+.vercel

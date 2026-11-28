@@ -12,3 +12,13 @@ export const supabase = isSupabaseEnabled
       }
     })
   : null;
+
+export async function uploadAsset(folder, file) {
+  if (!supabase) throw new Error('Supabase not configured');
+  const ext = file.name.split('.').pop() || 'bin';
+  const path = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+  const { error } = await supabase.storage.from('alivgames-assets').upload(path, file, { upsert: true });
+  if (error) throw error;
+  const { data } = supabase.storage.from('alivgames-assets').getPublicUrl(path);
+  return data.publicUrl;
+}

@@ -250,7 +250,7 @@ export default function NexusSocial() {
         <div className="flex flex-1 flex-col overflow-hidden p-6">
           <div className="mb-4 flex items-center justify-between">
             <div>
-              <h2 className="font-display text-xl font-bold text-white">APEX-VERSE COMMUNITY FORUM</h2>
+              <h2 className="font-display text-xl font-bold text-white">AlivGames COMMUNITY FORUM</h2>
               <p className="text-xs text-zinc-400">Discuss Racing setups, Voxel builds, and Streamify playlists</p>
             </div>
             <button

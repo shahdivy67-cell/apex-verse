@@ -169,7 +169,7 @@ function MainShell() {
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-emerald-400 to-cyan-500 text-black">
               <Gamepad2 className="h-5 w-5" />
             </div>
-            <span className="hidden sm:inline font-display text-base font-black tracking-wider">APEX-VERSE</span>
+            <span className="hidden sm:inline font-display text-base font-black tracking-wider">AlivGames</span>
           </button>
 
           <nav className="flex items-center gap-1 overflow-x-auto">
